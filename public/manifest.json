@@ -1,0 +1,42 @@
+{
+  "name": "Veri — Trust Copilot for the AI Internet",
+  "short_name": "Veri",
+  "description": "Paste anything you're about to believe, share, or post. Get a clear, sourced verdict in seconds.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#030712",
+  "theme_color": "#8b5cf6",
+  "categories": ["education", "news", "utilities"],
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "/favicon.ico",
+      "sizes": "192x192",
+      "type": "image/x-icon",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Verify a Claim",
+      "url": "/",
+      "description": "Fact-check a claim instantly"
+    },
+    {
+      "name": "Training Mode",
+      "url": "/training",
+      "description": "Daily media literacy challenge"
+    },
+    {
+      "name": "Trending Misinformation",
+      "url": "/trending",
+      "description": "Live misinformation radar"
+    }
+  ]
+}
