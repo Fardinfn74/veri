@@ -27,11 +27,11 @@ export const factCheckService = {
         if (response.ok) {
           const data = await response.json();
           if (data.claims && data.claims.length > 0) {
-            return data.claims.map((c: any) => ({
+            return data.claims.map((c: { text: string; claimant?: string; claimDate?: string; claimReview?: Array<{ publisher?: { name?: string }; url: string; title?: string; reviewDate?: string; textualRating?: string }> }) => ({
               claim: c.text,
               claimant: c.claimant || 'Public Post',
               claimDate: c.claimDate || new Date().toISOString(),
-              claimReviews: (c.claimReview || []).map((cr: any) => ({
+              claimReviews: (c.claimReview || []).map((cr: { publisher?: { name?: string }; url: string; title?: string; reviewDate?: string; textualRating?: string }) => ({
                 publisher: cr.publisher?.name || 'Fact Checker',
                 url: cr.url,
                 title: cr.title || 'Fact Check Review',

@@ -74,23 +74,23 @@ export default function TrendingPage() {
   const [lastRefresh, setLastRefresh] = useState(new Date());
   const [activeCategory, setActiveCategory] = useState<string>('All');
 
-  const fetchData = async (isBackground = false) => {
+  const fetchData = React.useCallback(async (isBackground = false) => {
     if (!isBackground && checks.length === 0) setLoading(true);
     const data = await dbService.getChecks();
     setChecks(data);
     setLastRefresh(new Date());
     setLoading(false);
-  };
+  }, [checks.length]);
 
   useEffect(() => {
     fetchData();
-  }, []);
+  }, [fetchData]);
 
   // Auto-refresh silently every 60 seconds without triggering skeleton loader
   useEffect(() => {
     const interval = setInterval(() => fetchData(true), 60000);
     return () => clearInterval(interval);
-  }, []);
+  }, [fetchData]);
 
   const categories = useMemo(() => {
     const catMap: Record<string, { total: number; risk: number; recent: TrustCheck[] }> = {};

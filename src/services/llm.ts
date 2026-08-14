@@ -190,7 +190,7 @@ Return a JSON object:
     // 1. Fire fact-check search in the background (non-blocking, max 3s)
     //    This runs IN PARALLEL with the Gemini/heuristic analysis below.
     const factCheckPromise = factCheckService.searchClaims(content).catch(() => []);
-    const factCheckTimeout = new Promise<any[]>(resolve => setTimeout(() => resolve([]), 3000));
+    const factCheckTimeout = new Promise<import('./factcheck').FactCheckResult[]>(resolve => setTimeout(() => resolve([]), 3000));
     // We'll await it later only when we actually need to merge sources
 
     // 2. Query LLM if API Key is configured
@@ -250,7 +250,7 @@ Format must be exactly:
             // Merge sources found by factCheckService
             const mergedSources = [
               ...parsed.sources,
-              ...searchResults.flatMap((c: any) => c.claimReviews?.map((cr: any) => ({
+              ...searchResults.flatMap(c => c.claimReviews?.map(cr => ({
                 title: cr.title,
                 url: cr.url,
                 publisher: cr.publisher,
@@ -286,7 +286,7 @@ Format must be exactly:
 
     // 3. Fallback Heuristics Engine (No API key — high-quality pre-defined analysis)
     // Collect any fact-check results that may have resolved already (non-blocking)
-    const bgResults: any[] = await Promise.race([factCheckPromise, new Promise<any[]>(r => r([]))]);
+    const bgResults = await Promise.race([factCheckPromise, new Promise<import('./factcheck').FactCheckResult[]>(r => r([]))]);
     const lowerContent = content.toLowerCase();
 
     // Specific Case 1: Whale Barnacle removal video
@@ -380,10 +380,10 @@ Format must be exactly:
     // Generic fallback for any other text input
     const encodedInput = encodeURIComponent(content.substring(0, 80));
     // Merge any fact-check sources that resolved during analysis
-    const liveSources = bgResults.flatMap((c: any) => c.claimReviews?.map((cr: any) => ({
-      title: cr.title || `Fact check: ${cr.publisher?.name}`,
+    const liveSources = bgResults.flatMap(c => c.claimReviews?.map(cr => ({
+      title: cr.title || `Fact check: ${cr.publisher}`,
       url: cr.url || `https://www.reuters.com/fact-check/?q=${encodedInput}`,
-      publisher: cr.publisher?.name || 'Fact Checker',
+      publisher: cr.publisher || 'Fact Checker',
       label: cr.textualRating || 'Reviewed'
     })) ?? []);
 

@@ -24,9 +24,6 @@ export default function Navbar() {
   const selectedLang = LANGUAGES.find(l => l.code === language) || LANGUAGES[0];
 
   useEffect(() => {
-    setStreak(dbService.getUserStreakSync().currentStreak);
-    setTier(dbService.getUserTierSync());
-
     const syncUserStats = () => {
       setStreak(dbService.getUserStreakSync().currentStreak);
       setTier(dbService.getUserTierSync());
@@ -44,10 +41,12 @@ export default function Navbar() {
   }, []);
 
   // Close menus on route change
-  useEffect(() => {
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
     setMobileMenuOpen(false);
     setLangOpen(false);
-  }, [pathname]);
+  }
 
   const handleLangSelect = (code: LanguageCode) => {
     setLanguage(code);

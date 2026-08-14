@@ -25,14 +25,6 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Read saved preference after hydration is complete.
-    try {
-      const saved = localStorage.getItem('veri_lang') as LanguageCode;
-      if (saved && translations[saved]) {
-        setLanguageState(saved);
-      }
-    } catch {}
-
     setMounted(true);
 
     const handleLangUpdate = (e: Event) => {
@@ -45,6 +37,18 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     window.addEventListener('veri-lang-updated', handleLangUpdate);
     return () => window.removeEventListener('veri-lang-updated', handleLangUpdate);
   }, []);
+
+  // Sync initial language preference from localStorage once mounted
+  const [syncedStorage, setSyncedStorage] = useState(false);
+  if (mounted && !syncedStorage) {
+    setSyncedStorage(true);
+    try {
+      const saved = localStorage.getItem('veri_lang') as LanguageCode;
+      if (saved && translations[saved]) {
+        setLanguageState(saved);
+      }
+    } catch {}
+  }
 
   const setLanguage = (lang: LanguageCode) => {
     if (!translations[lang]) return;

@@ -96,7 +96,7 @@ const USE_CASES = [
   },
 ];
 
-export default function Dashboard() {
+function DashboardContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { t, language } = useLanguage();
@@ -460,5 +460,13 @@ export default function Dashboard() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function Dashboard() {
+  return (
+    <React.Suspense fallback={<div className="flex justify-center items-center py-20 text-gray-400">Loading...</div>}>
+      <DashboardContent />
+    </React.Suspense>
   );
 }
