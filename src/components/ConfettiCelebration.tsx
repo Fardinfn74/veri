@@ -21,22 +21,26 @@ interface ConfettiCelebrationProps {
   onComplete?: () => void;
 }
 
+interface ConfettiPieceWithRotation extends ConfettiPiece {
+  rotation: number;
+}
+
 export const ConfettiCelebration: React.FC<ConfettiCelebrationProps> = ({ active, onComplete }) => {
-  const [pieces, setPieces] = useState<ConfettiPiece[]>([]);
+  const [pieces, setPieces] = useState<ConfettiPieceWithRotation[]>([]);
 
   useEffect(() => {
     if (!active) {
-      setPieces([]);
       return;
     }
 
-    const generated: ConfettiPiece[] = Array.from({ length: 60 }, (_, i) => ({
+    const generated: ConfettiPieceWithRotation[] = Array.from({ length: 60 }, (_, i) => ({
       id: i,
       x: Math.random() * 100,
       color: COLORS[Math.floor(Math.random() * COLORS.length)],
       delay: Math.random() * 0.8,
       duration: 1.5 + Math.random() * 1.5,
       size: 6 + Math.random() * 8,
+      rotation: Math.random() * 360,
     }));
     setPieces(generated);
 
@@ -48,7 +52,7 @@ export const ConfettiCelebration: React.FC<ConfettiCelebrationProps> = ({ active
     return () => clearTimeout(timer);
   }, [active, onComplete]);
 
-  if (!active && pieces.length === 0) return null;
+  if (!active || pieces.length === 0) return null;
 
   return (
     <div className="fixed inset-0 pointer-events-none z-[100] overflow-hidden" aria-hidden="true">
@@ -62,7 +66,7 @@ export const ConfettiCelebration: React.FC<ConfettiCelebrationProps> = ({ active
             height: `${piece.size * 0.4}px`,
             backgroundColor: piece.color,
             animation: `confetti-fall ${piece.duration}s ${piece.delay}s ease-in forwards`,
-            transform: `rotate(${Math.random() * 360}deg)`,
+            transform: `rotate(${piece.rotation}deg)`,
           }}
         />
       ))}

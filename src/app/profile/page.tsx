@@ -12,15 +12,15 @@ import { dbService, TrustCheck } from '@/services/db';
 import { useLanguage } from '@/context/LanguageContext';
 
 // ─── Mini Sparkline Chart ─────────────────────────────────────────────────────
+const LABEL_COLORS: Record<string, string> = {
+  verified: '#10b981',
+  risk: '#ef4444',
+  unverified: '#f59e0b',
+  opinion: '#8b5cf6',
+};
+
 function SparklineChart({ checks }: { checks: TrustCheck[] }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  const LABEL_COLORS: Record<string, string> = {
-    verified: '#10b981',
-    risk: '#ef4444',
-    unverified: '#f59e0b',
-    opinion: '#8b5cf6',
-  };
 
   useEffect(() => {
     const canvas = canvasRef.current;
